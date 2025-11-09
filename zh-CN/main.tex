@@ -1,0 +1,196 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[UTF8]{ctex} % 中文支持
+\usepackage{geometry}
+\geometry{left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm} % 页边距
+\usepackage{amsmath,amssymb} % 数学符号
+\usepackage{graphicx} % 插图
+\usepackage{booktabs} % 表格
+\usepackage{multirow} % 表格多行合并
+\usepackage{longtable} % 长表格
+\usepackage{hyperref} % 超链接
+\usepackage{fancyhdr} % 页眉页脚
+\usepackage{lastpage} % 页数
+\usepackage{titlesec} % 标题格式
+\usepackage{enumitem} % 列表格式
+\usepackage{xcolor} % 颜色
+\usepackage{fontspec} % 字体设置
+\usepackage[most]{tcolorbox} % 彩色框（合并为一个，使用most选项）
+\usepackage[backend=biber, style=nature, sorting=nyt]{biblatex} % 参考文献管理
+
+% 添加BibTeX数据库文件
+\addbibresource{references.bib} % 请确保此文件存在
+
+% 定义颜色主题
+\definecolor{primary}{RGB}{0,82,155} % 主色调 - 深蓝色
+\definecolor{secondary}{RGB}{200,230,255} % 次要色调 - 浅蓝色
+\definecolor{accent}{RGB}{220,50,50} % 强调色 - 红色
+\definecolor{lightgray}{RGB}{240,240,240} % 浅灰色背景
+\definecolor{darkgray}{RGB}{80,80,80} % 深灰色文字
+
+% 设置字体
+\setmainfont{Times New Roman}
+\setCJKmainfont{SimSun}[
+    BoldFont={SimHei}, % 指定粗体为黑体
+    ItalicFont={KaiTi}, % 可选：指定斜体为楷体
+]
+
+% 页眉页脚设置
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\small 学术工作周报}
+\fancyhead[R]{\small \thepage \, / \,\pageref{LastPage}}
+
+% 标题格式设置 - 添加颜色
+\titleformat{\section}
+  {\large\bfseries\color{primary}}
+  {\thesection}{1em}{}
+\titleformat{\subsection}
+  {\normalsize\bfseries\color{primary}}
+  {\thesubsection}{1em}{}
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+\titlespacing*{\subsection}{0pt}{8pt}{4pt}
+
+% 自定义摘要框
+\newtcolorbox{summarybox}{
+  colback=secondary,
+  colframe=primary,
+  boxrule=0.5pt,
+  arc=3pt,
+  left=6pt,
+  right=6pt,
+  top=6pt,
+  bottom=6pt,
+  fontupper=\color{darkgray}
+}
+
+% 自定义重点项环境
+\newenvironment{highlightitem}
+  {\begin{itemize}[leftmargin=*,itemsep=4pt,topsep=6pt]}
+  {\end{itemize}}
+
+% 列表格式设置 - 添加颜色
+\setlist[itemize]{
+  topsep=0pt, 
+  itemsep=0pt, 
+  partopsep=0pt, 
+  parsep=0pt,
+  label=\textcolor{primary}{\textbullet}
+}
+\setlist[enumerate]{
+  topsep=0pt, 
+  itemsep=0pt, 
+  partopsep=0pt, 
+  parsep=0pt,
+  label=\textcolor{primary}{\arabic*.}
+}
+
+% 超链接颜色设置
+\hypersetup{
+    colorlinks=true,
+    linkcolor=primary,
+    urlcolor=accent,
+    citecolor=primary
+}
+
+\begin{document}
+
+% 标题部分 - 添加颜色
+\begin{center}
+    \vspace*{0.5cm}
+    {\LARGE \textbf{\textcolor{primary}{学术工作周报}}} \\
+    \vspace{0.3cm}
+    {\large \textbf{\textcolor{primary}{第 XX 周 (YYYY年MM月DD日--YYYY年MM月DD日)}}} \\
+    \vspace{0.5cm}
+\end{center}
+
+% 基本信息表格 - 添加颜色
+\begin{table}[h!]
+    \centering
+    XXX
+
+    \today
+\end{table}
+
+\vspace{0.5cm}
+
+% 本周工作摘要 - 使用彩色框
+\begin{summarybox}
+\section*{本周工作摘要}
+\begin{highlightitem}
+    \item \textcolor{darkgray}{简要总结本周完成的主要工作}
+    \item \textcolor{darkgray}{突出重要进展或成果}
+    \item \textcolor{darkgray}{概述遇到的问题及解决方案}
+\end{highlightitem}
+\end{summarybox}
+
+\vspace{0.5cm}
+
+\section*{研究工作进展}
+
+\subsection*{实验/理论研究}
+\begin{itemize}
+    \item \textbf{\textcolor{primary}{实验设计与执行：}} 描述本周进行的实验或理论分析
+    \item \textbf{\textcolor{primary}{数据收集：}} 说明收集的数据类型和数量
+    \item \textbf{\textcolor{primary}{初步结果：}} 展示初步分析结果（可配合图表）
+\end{itemize}
+
+\subsection*{数据分析与处理}
+\begin{itemize}
+    \item \textbf{\textcolor{primary}{数据处理方法：}} 描述使用的分析方法和工具
+    \item \textbf{\textcolor{primary}{结果分析：}} 对获得的数据进行详细分析
+    \item \textbf{\textcolor{primary}{发现与见解：}} 总结从分析中获得的主要发现
+\end{itemize}
+
+\section*{文献阅读与总结}
+
+\subsection*{阅读文献}
+% 使用\nocite{*}引用BibTeX数据库中的所有文献
+\nocite{*}
+% 打印参考文献列表
+\printbibliography[heading=none]
+
+\subsection*{文献总结}
+简要总结阅读文献的主要内容和与当前研究的相关性。
+
+\section*{学术交流与讨论}
+
+\subsection*{组会/研讨会}
+\begin{itemize}
+    \item 参加的学术活动
+    \item 主要收获和启发
+\end{itemize}
+
+\subsection*{与导师/同事讨论}
+记录重要的讨论内容和获得的建议。
+
+% 问题与解决方案 - 使用特殊格式
+\begin{tcolorbox}[
+  title=遇到的问题与解决方案,
+  colback=lightgray,
+  colframe=darkgray,
+  colbacktitle=primary,
+  coltitle=white,
+  fonttitle=\bfseries
+]
+\begin{itemize}
+    \item \textbf{\textcolor{accent}{问题描述：}} 详细描述遇到的问题
+    \item \textbf{\textcolor{accent}{尝试的解决方案：}} 记录已尝试的解决方法
+    \item \textbf{\textcolor{accent}{最终解决方案/待解决问题：}} 说明最终解决方案或仍需解决的问题
+\end{itemize}
+\end{tcolorbox}
+
+\section*{下周工作计划}
+\begin{enumerate}
+    \item 计划完成的任务1
+    \item 计划完成的任务2
+    \item 计划完成的任务3
+    \item ...
+\end{enumerate}
+
+\section*{其他事项}
+\begin{itemize}
+    \item 需要协调的资源或支持
+    \item 其他需要说明的事项
+\end{itemize}
+
+\end{document}
